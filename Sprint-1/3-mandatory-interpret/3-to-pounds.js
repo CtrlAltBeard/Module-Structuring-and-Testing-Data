@@ -25,3 +25,10 @@ console.log(`£${pounds}.${pence}`);
 
 // To begin, we can start with
 // 1. const penceString = "399p": initialises a string variable with the value "399p"
+// 2. penceStringWithoutTrailingP removes the "p" at the end of the penceString.
+// 3. the number we obtained is then  padded at the front with the number "0". 
+// In case for example the above number results in "12" for example, the result at the end would print "0.12"
+// this happens only in case the value has less than 3 characters.
+// 4. here the last two characters are the pence (subString .. -2)
+// the pounds string keeps everything up to and not including the last two characters.
+// 5. finally the two different values are printed into one prefix template 
