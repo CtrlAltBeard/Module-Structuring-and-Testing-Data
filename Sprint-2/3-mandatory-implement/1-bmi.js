@@ -16,4 +16,7 @@
 
 function calculateBMI(weight, height) {
     // return the BMI of someone based off their weight and height
+    return Math.round((weight / (height * height)) * 10) /10 ;
 }
+
+console.log(`The BMI is ${calculateBMI(70, 1.73)}`);
