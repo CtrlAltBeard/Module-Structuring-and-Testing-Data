@@ -8,9 +8,28 @@
 // write one test at a time, and make it pass, build your solution up methodically
 // just make one change at a time -- don't rush -- programmers are deep and careful thinkers
 function getCardValue(card) {
+
+  const rank = card.slice(0, -1);
+  if (rank === "10") {
+    return 10;
+  }
+  if (rank === "J") {
+    return 10;
+  }
+  if (rank === "Q") {
+    return 10;
+  }
+  if (rank === "K") {
+    return 10;
+  }
   if (rank === "A") {
     return 11;
   }
+  const value = Number(rank);
+  if (Number.isNaN(value) || value < 2) {
+    throw new Error("Invalid card rank.");
+  }
+  return value;
 }
 
 // The line below allows us to load the getCardValue function into tests in other files.
@@ -38,20 +57,55 @@ assertEquals(aceofSpades, 11);
 // Given a card with a rank between "2" and "9",
 // When the function is called with such a card,
 // Then it should return the numeric value corresponding to the rank (e.g., "5" should return 5).
+const twoofHearts = getCardValue("2♥");
+assertEquals(twoofHearts, 2);
 const fiveofHearts = getCardValue("5♥");
+assertEquals(fiveofHearts, 5);
+const sevenofClubs = getCardValue("7♣");
+assertEquals(sevenofClubs, 7);
+const nineofHearts = getCardValue("9♥");
+assertEquals(nineofHearts, 9);
 // ====> write your test here, and then add a line to pass the test in the function above
 
 // Handle Face Cards (J, Q, K):
 // Given a card with a rank of "10," "J," "Q," or "K",
 // When the function is called with such a card,
 // Then it should return the value 10, as these cards are worth 10 points each in blackjack.
+const tenofDiamonds = getCardValue("10♦");
+assertEquals(tenofDiamonds, 10);
+const jackofDiamonds = getCardValue("J♦");
+assertEquals(jackofDiamonds, 10);
+const queenofDiamonds = getCardValue("Q♦");
+assertEquals(queenofDiamonds, 10);
+const kingofDiamonds = getCardValue("K♦");
+assertEquals(kingofDiamonds, 10);
+
 
 // Handle Ace (A):
 // Given a card with a rank of "A",
 // When the function is called with an Ace,
 // Then it should, by default, assume the Ace is worth 11 points, which is a common rule in blackjack.
+// see above
 
 // Handle Invalid Cards:
 // Given a card with an invalid rank (neither a number nor a recognized face card),
 // When the function is called with such a card,
 // Then it should throw an error indicating "Invalid card rank."
+try {
+  getCardValue("1♠");
+  console.assert(false, "Expected an error to be thrown, none was");
+} catch (error) {
+  console.assert(
+    error.message === "Invalid card rank.",
+    `Expected Invalid card number. to equal ${error.message}`
+  );
+}
+try {
+  getCardValue("X♠");
+  console.assert(false, "Expected an error to be thrown, none was");
+} catch (error) {
+  console.assert(
+    error.message === "Invalid card rank.",
+    `Expected Invalid card rank. to equal ${error.message}`
+  );
+}
