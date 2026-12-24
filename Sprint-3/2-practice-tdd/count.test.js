@@ -4,6 +4,14 @@ const countChar = require("./count");
 // When the countChar function is called with these inputs,
 // Then it should:
 
+test("should return 2 when counting 'a' in 'Happy Halloween'", () => {
+  expect(countChar("Happy Halloween", "a")).toBe(2);
+});
+
+test("should return 1 when counting 't' in 'Count Dracula'", () => {
+  expect(countChar("Count Dracula", "t")).toBe(1);
+});
+
 // Scenario: Multiple Occurrences
 // Given the input string str,
 // And a character char that may occur multiple times with overlaps within str (e.g., 'a' in 'aaaaa'),
@@ -22,3 +30,6 @@ test("should count multiple occurrences of a character", () => {
 // And a character char that does not exist within the case-sensitive str,
 // When the function is called with these inputs,
 // Then it should return 0, indicating that no occurrences of the char were found in the case-sensitive str.
+test("should return 0 when the character does not appear", () => {
+  expect(countChar("1258]]--", "a")).toBe(0);
+});
